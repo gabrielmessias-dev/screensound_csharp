@@ -77,15 +77,50 @@ void AvaliarUmaBanda()
     }
 
 }
-        void ExibirTituloDaOpcao(string titulo)
-        {
-            int quantidadeLetras = titulo.Length;
-            string asteriscos = string.Empty.PadLeft(quantidadeLetras, '*');
-            Console.WriteLine(asteriscos);
-            Console.WriteLine(titulo);
-            Console.WriteLine(asteriscos + "\n");
 
+void MediaBanda()
+{
+    Console.Clear();
+    ExibirTituloDaOpcao("Média da banda:");
+    Console.Write("Digite o nome da banda que deseja ver a média: ");
+    string nomeDaBanda = Console.ReadLine()!;
+    if (bandasRegistradas.ContainsKey(nomeDaBanda))
+    {
+        List<int> notasDaBanda = bandasRegistradas[nomeDaBanda];
+        if (notasDaBanda.Count > 0)
+        {
+            double media = notasDaBanda.Average();
+            Console.WriteLine($"\nA média da banda {nomeDaBanda} é {media:N2}");
         }
+        else
+        {
+            Console.WriteLine($"\nA banda {nomeDaBanda} ainda não possui avaliações.");
+        }
+
+        Console.WriteLine("\nDigite uma tecla para voltar ao menu principal.");
+        Console.ReadKey();
+        Console.Clear();
+        Menu();
+    }
+    else
+    {
+        Console.WriteLine($"\nA banda {nomeDaBanda} não consta no sistema.");
+        Console.WriteLine("Digite uma tecla para voltar ao menu principal.");
+        Console.ReadKey();
+        Console.Clear();
+        Menu();
+    }
+}
+
+void ExibirTituloDaOpcao(string titulo)
+{
+        int quantidadeLetras = titulo.Length;
+        string asteriscos = string.Empty.PadLeft(quantidadeLetras, '*');
+        Console.WriteLine(asteriscos);
+        Console.WriteLine(titulo);
+        Console.WriteLine(asteriscos + "\n");
+
+}
 
 void Menu()
 {
@@ -115,7 +150,7 @@ void Menu()
             break;
 
         case 4:
-            Console.WriteLine($"Você digitou a opção {opcaoEscolhidaNumerica}");
+            MediaBanda();
             break;
 
         case -1:
@@ -124,6 +159,10 @@ void Menu()
 
         default:
             Console.WriteLine("Você não digitou nenhum número válido!");
+            Console.WriteLine("Digite uma tecla para voltar ao menu principal.");
+            Console.ReadKey();
+            Console.Clear();
+            Menu();
             break;
     }
 
